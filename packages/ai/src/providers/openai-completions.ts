@@ -1544,10 +1544,9 @@ export function parseChunkUsage(
 		promptTokens: typeof promptTokens === "number" ? promptTokens : 0,
 		outputTokens,
 		cachedTokens:
-			(typeof cachedTokens === "number" ? cachedTokens : undefined) ??
-			(typeof promptCacheHitTokens === "number" ? promptCacheHitTokens : undefined) ??
-			(typeof promptTokenCachedTokens === "number" ? promptTokenCachedTokens : undefined) ??
-			0,
+			(typeof cachedTokens === "number" ? cachedTokens : 0) ||
+			(typeof promptCacheHitTokens === "number" ? promptCacheHitTokens : 0) ||
+			(typeof promptTokenCachedTokens === "number" ? promptTokenCachedTokens : 0),
 		reasoningTokens: typeof completionReasoningTokens === "number" ? completionReasoningTokens : 0,
 		cacheWriteOpenRouter: typeof cacheWriteTokens === "number" ? cacheWriteTokens : undefined,
 		cacheWriteDeepSeek: typeof promptCacheMissTokens === "number" ? promptCacheMissTokens : undefined,

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed `parseChunkUsage` in `openai-completions` discarding cached token counts when a provider returns root-level `cached_tokens: 0` alongside a non-zero `prompt_tokens_details.cached_tokens` or `prompt_cache_hit_tokens`. The `??` chain treated `0` as a present value and short-circuited before reaching the nested field, so `cacheRead` was always `0` for providers that populate both fields. Changed to `||` so a zero root-level value falls through to the next candidate.
+
 ## [16.1.22] - 2026-06-26
 
 ### Fixed
